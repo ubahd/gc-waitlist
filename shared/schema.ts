@@ -16,10 +16,10 @@ export const insertWaitlistSignupSchema = createInsertSchema(waitlistSignups).pi
   firstName: true,
   zipCode: true,
 }).extend({
-  email: z.string().email("Please enter a valid email address"),
-  firstName: z.string().min(1, "First name is required"),
-  zipCode: z.string().min(5, "Please enter a valid ZIP code").max(10, "Please enter a valid ZIP code"),
-});
+  email: z.string().trim().max(254).email("Please enter a valid email address"),
+  firstName: z.string().trim().max(80).min(1, "First name is required"),
+  zipCode: z.string().trim().regex(/^\d{5}(-\d{4})?$/, "Please enter a valid ZIP code"),
+}).strict();
 
 export type InsertWaitlistSignup = z.infer<typeof insertWaitlistSignupSchema>;
 export type WaitlistSignup = typeof waitlistSignups.$inferSelect;

@@ -12,8 +12,8 @@ export default function HeroSection() {
     refetchInterval: 30000, // Refetch every 30 seconds
   });
 
-  const percentage = stats ? (stats.count / stats.target) * 100 : 0;
-  const remaining = stats ? stats.target - stats.count : 0;
+  const percentage = stats ? Math.min(100, (stats.count / stats.target) * 100) : 0;
+  const remaining = stats ? Math.max(0, stats.target - stats.count) : 0;
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-green-50 to-emerald-100 py-16 sm:py-24">
@@ -39,7 +39,7 @@ export default function HeroSection() {
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-lg font-semibold text-gray-900">Waitlist Progress</h3>
                 <span className="text-sm text-gray-500" data-testid="text-signup-count">
-                  {isLoading ? "Loading..." : `${stats?.count || 0} / ${stats?.target || 500} members`}
+                  {isLoading ? "Loading..." : `${stats?.count || 0}+ / ${stats?.target || 500} members`}
                 </span>
               </div>
               
@@ -54,7 +54,7 @@ export default function HeroSection() {
                     {percentage.toFixed(1)}% Complete
                   </span>
                   <span className="text-sm text-gray-500" data-testid="text-remaining">
-                    {remaining} spots left
+                    {remaining} or fewer to goal
                   </span>
                 </div>
               </div>

@@ -5,10 +5,9 @@ import { Check } from "lucide-react";
 interface SuccessModalProps {
   isOpen: boolean;
   onClose: () => void;
-  position: number;
 }
 
-export default function SuccessModal({ isOpen, onClose, position }: SuccessModalProps) {
+export default function SuccessModal({ isOpen, onClose }: SuccessModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md text-center" data-testid="modal-success">
@@ -19,7 +18,7 @@ export default function SuccessModal({ isOpen, onClose, position }: SuccessModal
           You're In!
         </h3>
         <p className="text-gray-600 mb-6" data-testid="text-modal-description">
-          You're now <span className="font-semibold text-green-primary">#{position}</span> on our waitlist. 
+          Thanks for joining our waitlist. 
           We'll notify you as soon as GreenConnect launches in your area with priority access to trusted lawn care professionals.
         </p>
         <Button 

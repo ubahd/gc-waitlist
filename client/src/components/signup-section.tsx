@@ -19,14 +19,11 @@ interface WaitlistStats {
 
 interface SignupResponse {
   message: string;
-  position: number;
-  count: number;
-  target: number;
+
 }
 
 export default function SignupSection() {
   const [showSuccessModal, setShowSuccessModal] = useState(false);
-  const [userPosition, setUserPosition] = useState(0);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -48,15 +45,14 @@ export default function SignupSection() {
       const response = await apiRequest("POST", "/api/waitlist/signup", data);
       return response.json();
     },
-    onSuccess: (data) => {
-      setUserPosition(data.position);
+    onSuccess: () => {
       setShowSuccessModal(true);
       form.reset();
       // Invalidate and refetch stats
       queryClient.invalidateQueries({ queryKey: ['/api/waitlist/stats'] });
       toast({
         title: "Success!",
-        description: `You're now #${data.position} on our waitlist!`,
+        description: "Signup received.",
       });
     },
     onError: (error: any) => {
@@ -90,7 +86,7 @@ export default function SignupSection() {
             Ready for Effortless Lawn Care?
           </h2>
           <p className="text-xl text-green-100 mb-8 max-w-2xl mx-auto">
-            Join <span data-testid="text-current-signups">{stats?.count || 0}</span> homeowners already on the waitlist. 
+            Join <span data-testid="text-current-signups">{stats?.count || 0}</span>+ homeowners already on the waitlist. 
             Get priority access to trusted lawn care professionals in your area.
           </p>
           
@@ -198,7 +194,7 @@ export default function SignupSection() {
       <SuccessModal 
         isOpen={showSuccessModal}
         onClose={() => setShowSuccessModal(false)}
-        position={userPosition}
+
       />
     </>
   );
